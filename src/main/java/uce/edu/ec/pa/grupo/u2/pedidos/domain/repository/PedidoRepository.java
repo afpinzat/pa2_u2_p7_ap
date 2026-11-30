@@ -23,4 +23,7 @@ public interface PedidoRepository {
     // Delete
     public void delete(Integer id);
 
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    public List<Pedido> readAllNative();
 }
