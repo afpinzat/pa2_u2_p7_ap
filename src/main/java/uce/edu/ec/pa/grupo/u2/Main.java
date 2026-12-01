@@ -45,11 +45,22 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
         System.out.println("Hello Quakus!");
 
-        Optional <Pedido> pedidoByNumberNamed = pedidoService.buscarPorNumeroNamed("PED-001");
-        System.out.println("Buscar por Numero Named: "+ pedidoByNumberNamed);
+       
+         Optional <Pedido> pedidoByNumberNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PED-001");
+         if(pedidoByNumberNamedNative.isPresent()){
+            System.out.println("Buscar por Numero Named Native: "+ pedidoByNumberNamedNative);
+         }else{
+            System.out.println("Pedido No encontrado");
+         }
+        System.out.println("Buscar por Numero Named Native: "+ pedidoByNumberNamedNative);
 
-        Optional <Pedido> pedidoByProductoNamed = pedidoService.buscarPorProductoNamed("Xbox");
-        System.out.println("Buscar por Producto Named: "+ pedidoByProductoNamed);
+        Optional <Pedido> pedidoByProductoNamedNative = pedidoService.buscarPorProductoNamedNative("Xbox");
+        
+         if(pedidoByProductoNamedNative.isPresent()){
+            System.out.println("Buscar por Producto Named Native: "+ pedidoByProductoNamedNative);
+         }else{
+            System.out.println("Pedido No encontrado");
+         }
 
 
 

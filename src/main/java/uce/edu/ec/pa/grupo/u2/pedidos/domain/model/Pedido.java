@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -18,6 +20,19 @@ import jakarta.persistence.Table;
 @NamedQueries ({
 @NamedQuery (name = "Pedido.buscarPorNumero", query = "SELECT p FROM Pedido p WHere p.numero = :numero"),
 @NamedQuery (name = "Pedido.buscarPorProducto", query = "SELECT p FROM Pedido p WHere p.producto = :producto")
+})
+
+@NamedNativeQueries({
+    @NamedNativeQuery(
+        name = "Pedido.buscarPorNumeroNamedNative",
+        query = "SELECT * FROM pedidos WHERE pedd_numero = :numero",
+        resultClass = Pedido.class
+    ),
+    @NamedNativeQuery(
+        name = "Pedido.buscarPorProductoNamedNative",
+        query = "SELECT * FROM pedidos WHERE pedd_producto = :producto",
+        resultClass = Pedido.class
+    )
 })
 
 @Entity  //Esta clase es administrada por jakarta Persistence API (JPA) y se mapeará a una tabla en la base de datos.
