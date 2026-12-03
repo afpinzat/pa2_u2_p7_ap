@@ -45,8 +45,9 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
         System.out.println("Hello Quakus!");
 
+        
        
-         Optional <Pedido> pedidoByNumberNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PED-001");
+      /*    Optional <Pedido> pedidoByNumberNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PED-001");
          if(pedidoByNumberNamedNative.isPresent()){
             System.out.println("Buscar por Numero Named Native: "+ pedidoByNumberNamedNative);
          }else{
@@ -60,10 +61,49 @@ public class Main implements QuarkusApplication {
             System.out.println("Buscar por Producto Named Native: "+ pedidoByProductoNamedNative);
          }else{
             System.out.println("Pedido No encontrado");
+         }*/
+
+        /*  Optional <Pedido> pedidoByNumberCriteria = pedidoService.buscarPorNumeroCriteria("PED-001");
+        
+         if(pedidoByNumberCriteria.isPresent()){
+            System.out.println("Buscar por numero Criteria: "+ pedidoByNumberCriteria);
+         }else{
+            System.out.println("Pedido No encontrado");
+         }*/
+
+         System.out.println("Lista Productos Filtros");
+         List<Pedido> pedidosFiltros = this.pedidoService.buscarTodoFiltros("PED-002", "Xbox", 50.0);
+
+         for(Pedido p : pedidosFiltros){
+            System.out.println(p);
          }
 
 
+         System.out.println("Lista Productos Filtros");
+         List<Pedido> pedidosFiltro1 = this.pedidoService.buscarTodoFiltros("PED-002", "Xbox", null);
 
+         for(Pedido p : pedidosFiltro1){
+            System.out.println(p);
+         }
+
+
+         System.out.println("Lista Productos Filtros");
+         List<Pedido> pedidosFiltro2 = this.pedidoService.buscarTodoFiltros("PED-002", null, null);
+
+         for(Pedido p : pedidosFiltro2){
+            System.out.println(p);
+         }
+
+         System.out.println("Lista Productos Filtros");
+         List<Pedido> pedidosFiltro3 = this.pedidoService.buscarTodoFiltros(null, null, null);
+
+         for(Pedido p : pedidosFiltro3){
+            System.out.println(p);
+         }
+
+        
+
+        
 
         return 0;
     }
