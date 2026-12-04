@@ -45,6 +45,14 @@ public class FacturaService {
         return this.facturaRepository.readByFecha(fecha);
     }
 
+     public Optional<Factura> buscarPorNumeroNamedNative(String numero) {
+        return this.facturaRepository.readByNumberNamedNative(numero);
+    }
+
+    public Optional<Factura> buscarPorFechaNamedNative(LocalDate fecha) {
+        return this.facturaRepository.readByFechaNamedNative(fecha);
+    }
+
     public List<Factura> buscarTodo() {
         return this.facturaRepository.readAll();
     }

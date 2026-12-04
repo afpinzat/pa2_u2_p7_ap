@@ -9,7 +9,6 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pago;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 
 @ApplicationScoped 
@@ -92,6 +91,36 @@ public class PagoRepositoryImpl implements PagoRepository{
         }
         
         return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByMetodoPagoNamedNative(String metodoPago) {
+         TypedQuery<Pago> myQuery = this.entityManager.createNamedQuery("Pago.buscarPorMetodoPagoNamedNative", Pago.class);
+        myQuery.setParameter("metodoPago", metodoPago);
+
+        Pago pago = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            pago = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByReferenciaNamedNative(String referencia) {
+        // TODO Auto-generated method stub
+        TypedQuery<Pago> myQuery = this.entityManager.createNamedQuery("Pago.buscarPorReferenciaNamedNative", Pago.class);
+        myQuery.setParameter("referencia", referencia);
+
+        Pago pago = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            pago = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(pago);
+        
     }
 
     @Override

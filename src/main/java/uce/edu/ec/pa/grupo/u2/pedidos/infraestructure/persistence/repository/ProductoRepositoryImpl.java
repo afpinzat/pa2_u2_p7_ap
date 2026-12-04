@@ -8,7 +8,6 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Producto;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 
@@ -93,6 +92,36 @@ public class ProductoRepositoryImpl implements ProductoRepository{
         }
         
         return Optional.ofNullable(productoResult);
+    }
+
+    @Override
+    public Optional<Producto> readByNombreNamedNative(String nombre) {
+         TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorNombreNamedNative", Producto.class);
+        myQuery.setParameter("nombre", nombre);
+
+        Producto producto = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            producto = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByStockNamedNative(Integer stock) {
+        // TODO Auto-generated method stub
+        TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorStockNamedNative", Producto.class);
+        myQuery.setParameter("stock", stock);
+
+        Producto productoResult = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            productoResult = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(productoResult);
+        
     }
 
 

@@ -94,6 +94,36 @@ public class FacturaRepositoryImpl implements FacturaRepository {
     }
 
     @Override
+    public Optional<Factura> readByNumberNamedNative(String numero) {
+         TypedQuery<Factura> myQuery = this.entityManager.createNamedQuery("Factura.buscarPorNumeroNamedNative", Factura.class);
+        myQuery.setParameter("nFactura", numero);
+
+        Factura factura = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            factura = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(factura);
+    }
+
+    @Override
+    public Optional<Factura> readByFechaNamedNative(LocalDate fecha) {
+        // TODO Auto-generated method stub
+        TypedQuery<Factura> myQuery = this.entityManager.createNamedQuery("Factura.buscarPorFechaNamedNative", Factura.class);
+        myQuery.setParameter("fecha", fecha);
+
+        Factura factura = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            factura = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(factura);
+        
+    }
+
+    @Override
     public void update(Factura factura) {
         // TODO Auto-generated method stub
         this.entityManager.merge(factura);

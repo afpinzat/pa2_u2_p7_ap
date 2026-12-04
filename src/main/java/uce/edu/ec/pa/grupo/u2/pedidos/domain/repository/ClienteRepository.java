@@ -19,7 +19,11 @@ public interface ClienteRepository {
 
     public Optional<Cliente> readByCedulaNamed(String cedula);
 
+    public Optional<Cliente> readByCedulaNamedNative(String cedula);
+
     public Optional<Cliente> readByNombre(String nombre);
+
+    public Optional<Cliente> readByNombreNamedNative(String nombre);
 
     public List<Cliente> readAll();
 

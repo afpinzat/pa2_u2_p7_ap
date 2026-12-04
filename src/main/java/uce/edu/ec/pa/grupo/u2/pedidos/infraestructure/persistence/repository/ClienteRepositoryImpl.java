@@ -9,7 +9,6 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 
 @ApplicationScoped
@@ -107,6 +106,34 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         return Optional.ofNullable(cliente);
     }
 
-    
+    @Override
+    public Optional<Cliente> readByCedulaNamedNative(String cedula) {
+         TypedQuery<Cliente> myQuery = this.entityManager.createNamedQuery("Cliente.buscarPorCedulaNamedNative", Cliente.class);
+        myQuery.setParameter("cedula", cedula);
+
+        Cliente cliente = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            cliente = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public Optional<Cliente> readByNombreNamedNative(String nombre) {
+        // TODO Auto-generated method stub
+        TypedQuery<Cliente> myQuery = this.entityManager.createNamedQuery("Cliente.buscarPorNombreNamedNative", Cliente.class);
+        myQuery.setParameter("nombre", nombre);
+
+        Cliente cliente = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            cliente = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(cliente);
+        
+    }
 
 }

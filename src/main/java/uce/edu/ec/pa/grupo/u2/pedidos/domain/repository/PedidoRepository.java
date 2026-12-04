@@ -31,4 +31,7 @@ public interface PedidoRepository {
 
      public Optional<Pedido> readByProductNamed(String producto);
 
+     public Optional<Pedido> readByNumberNamedNative(String numero);
+
+     public Optional<Pedido> readByProductNamedNative(String producto);
 }

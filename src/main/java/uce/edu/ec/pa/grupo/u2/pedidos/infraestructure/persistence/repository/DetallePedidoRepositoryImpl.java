@@ -8,9 +8,7 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
 
 @ApplicationScoped 
@@ -95,6 +93,37 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository{
         
         return Optional.ofNullable(detallePedido);
     }
+
+    @Override
+    public Optional<DetallePedido> readByNombreProductoNamedNative(String nombreProducto) {
+         TypedQuery<DetallePedido> myQuery = this.entityManager.createNamedQuery("DetallePedido.buscarPorNombreProductoNamedNative", DetallePedido.class);
+        myQuery.setParameter("nombreProducto", nombreProducto);
+
+        DetallePedido detallePedido = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            detallePedido = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(detallePedido);
+    }
+
+    @Override
+    public Optional<DetallePedido> readByCantidadNamedNative(Integer cantidad) {
+        // TODO Auto-generated method stub
+        TypedQuery<DetallePedido> myQuery = this.entityManager.createNamedQuery("DetallePedido.buscarPorCantidadNamedNative", DetallePedido.class);
+        myQuery.setParameter("cantidad", cantidad);
+
+        DetallePedido detallePedido = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            detallePedido = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(detallePedido);
+        
+    }
+
 
     @Override
     public void update(DetallePedido detallePedido) {

@@ -21,6 +21,10 @@ public interface DetallePedidoRepository {
 
     public Optional<DetallePedido> readByCantidad(Integer cantidad);
 
+    public Optional<DetallePedido> readByNombreProductoNamedNative(String nProducto);
+
+    public Optional<DetallePedido> readByCantidadNamedNative(Integer cantidad);
+
     public List<DetallePedido> readAll();
 
     public List<DetallePedido> readAllNative();

@@ -26,6 +26,10 @@ public interface PagoRepository {
 
     public Optional<Pago> readByReferencia(String referencia);
 
+     public Optional<Pago> readByMetodoPagoNamedNative(String metodoPago);
+
+    public Optional<Pago> readByReferenciaNamedNative(String referencia);
+
     // Update
     public void update(Pago pago);
 

@@ -26,6 +26,10 @@ public interface FacturaRepository {
 
     public Optional<Factura> readByFecha(LocalDate fecha);
 
+    public Optional<Factura> readByNumberNamedNative(String numero);
+
+    public Optional<Factura> readByFechaNamedNative(LocalDate fecha);
+
 
 
     // Update
