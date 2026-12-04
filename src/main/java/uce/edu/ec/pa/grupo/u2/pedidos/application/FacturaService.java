@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,6 +35,14 @@ public class FacturaService {
 
      public Optional<Factura> buscarPorNumeroNative(String numero) {
         return this.facturaRepository.readByNumberNative(numero);
+    }
+
+      public Optional<Factura> buscarPorNumeroNamed(String numero) {
+        return this.facturaRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<Factura> buscarPorFecha(LocalDate fecha) {
+        return this.facturaRepository.readByFecha(fecha);
     }
 
     public List<Factura> buscarTodo() {

@@ -36,6 +36,14 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readByNombreProductoNative(nombre);
     }
 
+      public Optional<DetallePedido> buscarPorNombreProductoNamed(String nombre) {
+        return this.detallePedidoRepository.readByNombreProductoNamed(nombre);
+    }
+
+    public Optional<DetallePedido> buscarPorCantidad(Integer cantidad) {
+        return this.detallePedidoRepository.readByCantidad(cantidad);
+    }
+
     public List<DetallePedido> buscarTodo() {
         return this.detallePedidoRepository.readAll();
     }

@@ -36,8 +36,13 @@ public class ClienteService {
         return this.clienteRepository.readAllNative();
     }
 
-     public Optional<Cliente> buscarPorNumeroNative(String cedula) {
-        return this.clienteRepository.readByCedulaNative(cedula);
+
+      public Optional<Cliente> buscarPorCedulaNamed(String cedula) {
+        return this.clienteRepository.readByCedulaNamed(cedula);
+    }
+
+    public Optional<Cliente> buscarPorNombre(String nombre) {
+        return this.clienteRepository.readByNombre(nombre);
     }
 
     public List<Cliente> buscarTodo() {

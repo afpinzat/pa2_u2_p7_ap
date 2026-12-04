@@ -36,6 +36,14 @@ public class PagoService {
         return this.pagoRepository.readByMetodoPagoNative(metodoPago);
     }
 
+      public Optional<Pago> buscarPorMetodoPagoNamed(String metodoPago) {
+        return this.pagoRepository.readByMetodoPagoNamed(metodoPago);
+    }
+
+    public Optional<Pago> buscarPorReferencia(String referencia) {
+        return this.pagoRepository.readByReferencia(referencia);
+    }
+
     public List<Pago> buscarTodo() {
         return this.pagoRepository.readAll();
     }

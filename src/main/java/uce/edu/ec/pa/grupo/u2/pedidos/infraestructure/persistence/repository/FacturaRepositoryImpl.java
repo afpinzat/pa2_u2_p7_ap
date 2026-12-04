@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -8,7 +9,6 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Factura;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 
@@ -63,6 +63,34 @@ public class FacturaRepositoryImpl implements FacturaRepository {
                 Factura.class);
 
         return myQuery.getResultList();
+    }
+
+
+        @Override
+    public Optional<Factura> readByNumberNamed(String numero) {
+        TypedQuery<Factura> myQuery = this.entityManager.createNamedQuery("Factura.buscarPorNumero", Factura.class);
+        myQuery.setParameter("nFactura", numero);
+        Factura factura = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            factura = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(factura);
+        
+    }
+
+    @Override
+    public Optional<Factura> readByFecha(LocalDate fecha) {
+        TypedQuery<Factura> myQuery = this.entityManager.createNamedQuery("Factura.buscarPorFecha", Factura.class);
+        myQuery.setParameter("fechaEmision", fecha);
+        Factura factura = null;
+
+        if(!myQuery.getResultList().isEmpty()){
+            factura = myQuery.getResultList().get(0);
+        }
+        
+        return Optional.ofNullable(factura);
     }
 
     @Override

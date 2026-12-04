@@ -1,6 +1,6 @@
 package uce.edu.ec.pa.grupo.u2;
 
-import java.util.List;
+import java.time.LocalDate;
 import java.util.Optional;
 
 import io.quarkus.runtime.Quarkus;
@@ -54,10 +54,10 @@ public class Main implements QuarkusApplication {
         
         // PEDIDO
         // READ BY NUMBER
-        System.out.println("\n========== PEDIDO READ BY NUMBER NATIVE ==========");
+        System.out.println("\n========== PEDIDO READ BY NUMBER NAMED ==========");
 
         Optional<Pedido> pedidoByNumber =
-                pedidoService.buscarPorNumeroNative("PED-001");
+                pedidoService.buscarPorNumeroNamed("PED-001");
 
         if (pedidoByNumber.isPresent()) {
             System.out.println("Pedido encontrado por numero: "
@@ -66,19 +66,23 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado por numero");
         }
 
-        // BUSCAR TODO NATIVE
-        System.out.println(" PEDIDO BUSCAR TODO NATIVE");
-        List<Pedido> lista2 = this.pedidoService.buscarTodoNative();
-        for (Pedido x1 : lista2) {
-            System.out.println(x1.toString());
+        System.out.println("\n========== PEDIDO READ BY PRODUCTO NAMED ==========");
+        Optional<Pedido> pedidoByProducto =
+                pedidoService.buscarPorProductoNamed("Xbox Series X");
+
+        if (pedidoByProducto.isPresent()) {
+            System.out.println("Pedido encontrado por producto: "
+                    + pedidoByProducto.get());
+        } else {
+            System.out.println("Pedido no encontrado por producto");
         }
 
 
         //CLIENTE
         // READ BY NUMBER
-        System.out.println("\n========== CLIENTE READ BY CEDULA NATIVE ==========");
+        System.out.println("\n========== CLIENTE READ BY CEDULA NAMED ==========");
 
-        Optional<Cliente> clienteByCedula = clienteService.buscarPorCedulaNative("0102030405");
+        Optional<Cliente> clienteByCedula = clienteService.buscarPorCedulaNamed("0102030405");
 
         if (clienteByCedula.isPresent()) {
             System.out.println("Cliente encontrado por cedula: "
@@ -86,19 +90,25 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Cliente no encontrado por cedula");
         }
-        // BUSCAR TODO NATIVE
-        System.out.println("========== CLIENTE BUSCAR TODO NATIVE ==========");
-        List<Cliente> listaC = this.clienteService.buscarTodoNative();
-        for (Cliente x1 : listaC) {
-            System.out.println(x1.toString());
+
+         System.out.println("\n========== CLIENTE READ BY NOMBRE NAMED ==========");
+
+        Optional<Cliente> clienteByNombre = clienteService.buscarPorNombre("Camilla Corleone");
+
+        if (clienteByNombre.isPresent()) {
+            System.out.println("Cliente encontrado por nombre: "
+                    + clienteByNombre.get());
+        } else {
+            System.out.println("Cliente no encontrado por nombre");
         }
+       
 
         //DETALLE PEDIDO
         // READ BY NOMBRE PRODUCTO
-        System.out.println("\n========== DETALLE PEDIDO READ BY PRODUCTO ==========");
+        System.out.println("\n========== DETALLE PEDIDO READ BY PRODUCTO NAMED ==========");
 
         Optional<DetallePedido> dPedidoByProducto =
-                detallePedidoService.buscarPorNombreProductoNative("Xbox Series X");
+                detallePedidoService.buscarPorNombreProductoNamed("Xbox Series X");
 
         if (dPedidoByProducto.isPresent()) {
             System.out.println("Detalle Pedido encontrado por producto: "
@@ -106,19 +116,26 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Detalle Pedido no encontrado por producto");
         }
-        // BUSCAR TODO NATIVE
-        System.out.println("========== DETALLE PEDIDO BUSCAR TODO NATIVE ==========");
-        List<DetallePedido> listaDP = this.detallePedidoService.buscarTodoNative();
-        for (DetallePedido x1 : listaDP) {
-            System.out.println(x1.toString());
+
+         System.out.println("\n========== DETALLE PEDIDO READ BY CANTIDAD NAMED==========");
+
+        Optional<DetallePedido> dPedidoByCantidad =
+                detallePedidoService.buscarPorCantidad(2);
+
+        if (dPedidoByCantidad.isPresent()) {
+            System.out.println("Detalle Pedido encontrado por cantidad: "
+                    + dPedidoByCantidad.get());
+        } else {
+            System.out.println("Detalle Pedido no encontrado por cantidad");
         }
+        
 
         // FACTURA
         // READ BY NUMBER
-        System.out.println("\n========== FACTURA READ BY NUMBER ==========");
+        System.out.println("\n========== FACTURA READ BY NUMBER NAMED ==========");
 
         Optional<Factura> factura2 =
-                facturaService.buscarPorNumeroNative("FAC-001");
+                facturaService.buscarPorNumeroNamed("FAC-001");
 
         if (factura2.isPresent()) {
             System.out.println("Factura encontrado por numero: "
@@ -126,20 +143,27 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Factura no encontrado por numero");
         }
-        // BUSCAR TODO NATIVE
-        System.out.println("========== FACTURA BUSCAR TODO NATIVE ==========");
-         List<Factura> listaF = this.facturaService.buscarTodoNative();
-        for (Factura x1 : listaF) {
-            System.out.println(x1.toString());
+        
+        System.out.println("\n========== FACTURA READ BY FECHA NAMED ==========");
+
+        LocalDate fecha = LocalDate.of(2023, 1, 1);
+        Optional<Factura> facturaF =
+                facturaService.buscarPorFecha(fecha);
+
+        if (facturaF.isPresent()) {
+            System.out.println("Factura encontrado por fecha: "
+                    + facturaF.get());
+        } else {
+            System.out.println("Factura no encontrado por fecha");
         }
         
         
         // PAGO
         // READ BY METODO PAGO
-        System.out.println("\n========== PAGO READ BY METODO PAGO ==========");
+        System.out.println("\n========== PAGO READ BY METODO PAGO NAMED==========");
 
         Optional<Pago> pagoByMetodo =
-                pagoService.buscarPorMetodoPagoNative("Paypal");
+                pagoService.buscarPorMetodoPagoNamed("Paypal");
 
         if (pagoByMetodo.isPresent()) {
             System.out.println("Pago encontrado por metodo de pago: "
@@ -147,20 +171,27 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Pago no encontrado por metodo de pago");
         }
-        // BUSCAR TODO NATIVE
-        System.out.println("========== PAGO BUSCAR TODO NATIVE ==========");
-         List<Pago> listaPago = this.pagoService.buscarTodoNative();
-        for (Pago x1 : listaPago) {
-            System.out.println(x1.toString());
+
+        // READ BY REFERENCIA
+        System.out.println("\n========== PAGO READ BY REFERENCIA NAMED==========");
+
+        Optional<Pago> pagoByReferencia =
+                pagoService.buscarPorReferencia("REF-001");
+
+        if (pagoByReferencia.isPresent()) {
+            System.out.println("Pago encontrado por referencia: "
+                    + pagoByReferencia.get());
+        } else {
+            System.out.println("Pago no encontrado por referencia");
         }
 
 
         // PRODUCTO
         // READ BY NAME
-        System.out.println("\n========== PRODUCTO READ BY NAME ==========");
+        System.out.println("\n========== PRODUCTO READ BY NAME NAMED==========");
 
         Optional<Producto> productoByNombre =
-                productoService.buscarPorNombreNative("Laptop HP");
+                productoService.buscarPorNombreNamed("Laptop HP");
 
         if (productoByNombre.isPresent()) {
             System.out.println("Producto encontrado por nombre: "
@@ -168,12 +199,20 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Producto no encontrado por nombre");
         }
-        // BUSCAR TODO NATIVE
-        System.out.println("========== PRODUCTO BUSCAR TODO NATIVE ==========");
-         List<Producto> listaProd = this.productoService.buscarTodoNative();
-        for (Producto x1 : listaProd) {
-            System.out.println(x1.toString());
+
+        // READ BY STOCK
+        System.out.println("\n========== PRODUCTO READ BY STOCK NAMED==========");
+
+        Optional<Producto> productoByStock =
+                productoService.buscarPorStock(10);
+
+        if (productoByStock.isPresent()) {
+            System.out.println("Producto encontrado por stock: "
+                    + productoByStock.get());
+        } else {
+            System.out.println("Producto no encontrado por stock");
         }
+       
 
 
         return 0;

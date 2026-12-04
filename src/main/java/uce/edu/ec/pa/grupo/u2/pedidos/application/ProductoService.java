@@ -36,6 +36,14 @@ public class ProductoService {
         return this.productoRepository.readByNombreNative(nombre);
     }
 
+      public Optional<Producto> buscarPorNombreNamed(String nombre) {
+        return this.productoRepository.readByNombreNamed(nombre);
+    }
+
+    public Optional<Producto> buscarPorStock(Integer stock) {
+        return this.productoRepository.readByStock(stock);
+    }
+
     public List<Producto> buscarTodo() {
         return this.productoRepository.readAll();
     }

@@ -21,6 +21,9 @@ public interface ProductoRepository {
 
     public List<Producto> readAllNative();
 
+    public Optional<Producto> readByNombreNamed(String nombre);
+
+    public Optional<Producto> readByStock(Integer stock);
 
     // Update
     public void update(Producto producto);
