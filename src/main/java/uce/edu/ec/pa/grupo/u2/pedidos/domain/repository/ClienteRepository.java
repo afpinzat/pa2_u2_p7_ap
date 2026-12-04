@@ -15,7 +15,11 @@ public interface ClienteRepository {
 
     public Optional<Cliente> readByCedula(String cedula);
 
+    public Optional<Cliente> readByCedulaNative(String cedula);
+
     public List<Cliente> readAll();
+
+    public List<Cliente> readAllNative();
 
     // Update
     public void update(Cliente cliente);

@@ -18,6 +18,10 @@ public interface PagoRepository {
 
     public List<Pago> readAll();
 
+    public Optional<Pago> readByMetodoPagoNative(String metodoPago);
+
+    public List<Pago> readAllNative();
+
     // Update
     public void update(Pago pago);
 

@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
@@ -36,10 +37,34 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         return query.getResultStream().findFirst();
     }
 
+
     @Override
     public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager.createQuery(
+                "SELECT c FROM Cliente c",
+                Cliente.class);
 
-        return null;
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Cliente> readByCedulaNative(String cedula) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes c WHERE c.cli_cedula = :cedulaVariable",
+                Cliente.class);
+
+        myQuery.setParameter("cedulaVariable", cedula);
+        Cliente cliente = (Cliente) myQuery.getSingleResult();
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public List<Cliente> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes",
+                Cliente.class);
+
+        return myQuery.getResultList();
     }
 
     @Override

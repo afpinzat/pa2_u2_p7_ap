@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -25,6 +26,18 @@ public class PagoService {
 
     public Optional<Pago> buscarPorMetodoPago(String metodoPago) {
         return this.pagoRepository.readByMetodoPago(metodoPago);
+    }
+
+     public List<Pago> buscarTodoNative() {
+        return this.pagoRepository.readAllNative();
+    }
+
+     public Optional<Pago> buscarPorMetodoPagoNative(String metodoPago) {
+        return this.pagoRepository.readByMetodoPagoNative(metodoPago);
+    }
+
+    public List<Pago> buscarTodo() {
+        return this.pagoRepository.readAll();
     }
 
     public void actualizar(Pago pago) {

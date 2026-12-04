@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -25,6 +26,18 @@ public class FacturaService {
 
     public Optional<Factura> buscarPorNumero(String numero) {
         return this.facturaRepository.readByNumber(numero);
+    }
+
+     public List<Factura> buscarTodoNative() {
+        return this.facturaRepository.readAllNative();
+    }
+
+     public Optional<Factura> buscarPorNumeroNative(String numero) {
+        return this.facturaRepository.readByNumberNative(numero);
+    }
+
+    public List<Factura> buscarTodo() {
+        return this.facturaRepository.readAll();
     }
 
     public void actualizar(Factura factura) {

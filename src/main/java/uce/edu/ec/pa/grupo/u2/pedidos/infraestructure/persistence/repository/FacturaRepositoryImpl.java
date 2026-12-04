@@ -6,19 +6,21 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Factura;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 
-@ApplicationScoped 
-public class FacturaRepositoryImpl implements FacturaRepository{
+@ApplicationScoped
+public class FacturaRepositoryImpl implements FacturaRepository {
 
-    @Inject 
+    @Inject
     private EntityManager entityManager;
 
     @Override
     public void create(Factura factura) {
-       this.entityManager.persist(factura); //hace el insert
+        this.entityManager.persist(factura); // hace el insert
     }
 
     @Override
@@ -27,7 +29,6 @@ public class FacturaRepositoryImpl implements FacturaRepository{
         return Optional.ofNullable(factura);
     }
 
-    
     @Override
     public List<Factura> readAll() {
         // TODO Auto-generated method stub
@@ -44,12 +45,33 @@ public class FacturaRepositoryImpl implements FacturaRepository{
     }
 
     @Override
+    public Optional<Factura> readByNumberNative(String numero) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM facturas f WHERE f.fact_n_Fact = :numeroVariable",
+                Factura.class);
+
+        myQuery.setParameter("numeroVariable", numero);
+        Factura factura = (Factura) myQuery.getSingleResult();
+        return Optional.ofNullable(factura);
+    }
+
+    @Override
+    public List<Factura> readAllNative() {
+
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM facturas",
+                Factura.class);
+
+        return myQuery.getResultList();
+    }
+
+    @Override
     public void update(Factura factura) {
         // TODO Auto-generated method stub
         this.entityManager.merge(factura);
     }
 
-   @Override
+    @Override
     public void delete(Integer id) {
         Optional<Factura> factura = this.read(id);
         factura.ifPresent(this.entityManager::remove);

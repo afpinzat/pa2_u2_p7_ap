@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -25,6 +26,22 @@ public class ClienteService {
 
     public Optional<Cliente> buscarPorCedula(String cedula) {
         return this.clienteRepository.readByCedula(cedula);
+    }
+
+    public Optional<Cliente> buscarPorCedulaNative(String cedula) {
+        return this.clienteRepository.readByCedulaNative(cedula);
+    }
+
+     public List<Cliente> buscarTodoNative() {
+        return this.clienteRepository.readAllNative();
+    }
+
+     public Optional<Cliente> buscarPorNumeroNative(String cedula) {
+        return this.clienteRepository.readByCedulaNative(cedula);
+    }
+
+    public List<Cliente> buscarTodo() {
+        return this.clienteRepository.readAll();
     }
 
     public void actualizar(Cliente cliente) {

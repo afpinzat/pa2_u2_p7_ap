@@ -15,7 +15,11 @@ public interface DetallePedidoRepository {
 
     public Optional<DetallePedido> readByNombreProducto(String nProducto);
 
+    public Optional<DetallePedido> readByNombreProductoNative(String nProducto);
+
     public List<DetallePedido> readAll();
+
+    public List<DetallePedido> readAllNative();
 
     // Update
     public void update(DetallePedido detallePedido);

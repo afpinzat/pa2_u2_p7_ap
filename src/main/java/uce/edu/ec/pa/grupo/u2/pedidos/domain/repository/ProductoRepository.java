@@ -17,6 +17,11 @@ public interface ProductoRepository {
 
     public List<Producto> readAll();
 
+    public Optional<Producto> readByNombreNative(String nombre);
+
+    public List<Producto> readAllNative();
+
+
     // Update
     public void update(Producto producto);
 
