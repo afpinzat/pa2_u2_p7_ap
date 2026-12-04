@@ -1,5 +1,7 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -17,8 +19,12 @@ public class ProductoService {
         this.productoRepository.create(producto);
     }
 
-    public Producto buscarPorId(Integer id) {
-       return this.productoRepository.read(id);
+   public Optional<Producto> buscarPorId(Integer id) {
+        return this.productoRepository.read(id);
+    }
+
+    public Optional<Producto> buscarPorNombre(String nombre) {
+        return this.productoRepository.readByNombre(nombre);
     }
 
     public void actualizar(Producto producto) {

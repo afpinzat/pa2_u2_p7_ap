@@ -1,8 +1,12 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
 
@@ -17,11 +21,27 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository{
        this.entityManager.persist(detallePedido); //hace el insert
     }
 
-    @Override
-    public DetallePedido read (Integer id) {
-        // TODO Auto-generated method stub
-       return this.entityManager.find(DetallePedido.class, id);
+     @Override
+    public Optional<DetallePedido> read(Integer id) {
+        DetallePedido detallePedido = this.entityManager.find(DetallePedido.class, id);
+        return Optional.ofNullable(detallePedido);
     }
+
+    @Override
+    public Optional<DetallePedido> readByNombreProducto(String nProducto) {
+        TypedQuery<DetallePedido> query = this.entityManager.createQuery(
+                "SELECT dp FROM DetallePedido dp WHERE dp.nombreProducto = :nProductoVariable",
+                DetallePedido.class);
+        query.setParameter("nProductoVariable", nProducto);
+        return query.getResultStream().findFirst();
+    }
+
+    @Override
+    public List<DetallePedido> readAll() {
+
+        return null;
+    }
+
 
     @Override
     public void update(DetallePedido detallePedido) {
@@ -31,7 +51,7 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository{
 
     @Override
     public void delete(Integer id) {
-        DetallePedido detallePedido = this.read(id);
-       this.entityManager.remove(detallePedido);
+        Optional<DetallePedido> detallePedido = this.read(id);
+        detallePedido.ifPresent(this.entityManager::remove);
     }
 }

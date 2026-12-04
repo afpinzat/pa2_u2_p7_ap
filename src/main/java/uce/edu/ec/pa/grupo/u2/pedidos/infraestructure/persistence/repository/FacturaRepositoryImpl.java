@@ -1,8 +1,12 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Factura;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 
@@ -18,9 +22,25 @@ public class FacturaRepositoryImpl implements FacturaRepository{
     }
 
     @Override
-    public Factura read (Integer id) {
+    public Optional<Factura> read(Integer id) {
+        Factura factura = this.entityManager.find(Factura.class, id);
+        return Optional.ofNullable(factura);
+    }
+
+    
+    @Override
+    public List<Factura> readAll() {
         // TODO Auto-generated method stub
-       return this.entityManager.find(Factura.class, id);
+        return null;
+    }
+
+    @Override
+    public Optional<Factura> readByNumber(String numero) {
+        TypedQuery<Factura> query = this.entityManager.createQuery(
+                "SELECT f FROM Factura f WHERE f.nFactura = :numeroVariable",
+                Factura.class);
+        query.setParameter("numeroVariable", numero);
+        return query.getResultStream().findFirst();
     }
 
     @Override
@@ -29,9 +49,9 @@ public class FacturaRepositoryImpl implements FacturaRepository{
         this.entityManager.merge(factura);
     }
 
-    @Override
+   @Override
     public void delete(Integer id) {
-        Factura factura = this.read(id);
-       this.entityManager.remove(factura);
+        Optional<Factura> factura = this.read(id);
+        factura.ifPresent(this.entityManager::remove);
     }
 }

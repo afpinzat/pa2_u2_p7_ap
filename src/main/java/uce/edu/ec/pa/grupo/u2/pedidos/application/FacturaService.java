@@ -1,5 +1,7 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -17,8 +19,12 @@ public class FacturaService {
         this.facturaRepository.create(factura);
     }
 
-    public Factura buscarPorId(Integer id) {
-       return this.facturaRepository.read(id);
+   public Optional<Factura> buscarPorId(Integer id) {
+        return this.facturaRepository.read(id);
+    }
+
+    public Optional<Factura> buscarPorNumero(String numero) {
+        return this.facturaRepository.readByNumber(numero);
     }
 
     public void actualizar(Factura factura) {

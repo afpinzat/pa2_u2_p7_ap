@@ -1,18 +1,25 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.repository;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 
+import java.util.List;
+import java.util.Optional;
+
+import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 
 public interface ClienteRepository {
 
-     //Created
-    public void create (Cliente cliente);
+    // Created
+    public void create(Cliente cliente);
 
-    //Read por id
-    public Cliente read (Integer id);
+    // Read por id
+    public Optional<Cliente> read(Integer id);
 
-    //Update
-    public void update (Cliente cliente);
+    public Optional<Cliente> readByCedula(String cedula);
 
-    //Delete
-    public void delete (Integer id);
+    public List<Cliente> readAll();
+
+    // Update
+    public void update(Cliente cliente);
+
+    // Delete
+    public void delete(Integer id);
 }

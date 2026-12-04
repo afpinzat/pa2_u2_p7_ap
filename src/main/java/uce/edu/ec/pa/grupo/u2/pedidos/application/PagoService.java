@@ -1,25 +1,30 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pago;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 
-
 @ApplicationScoped
-@Transactional 
+@Transactional
 public class PagoService {
 
-     @Inject
+    @Inject
     private PagoRepository pagoRepository;
 
     public void guardar(Pago pago) {
         this.pagoRepository.create(pago);
     }
 
-    public Pago buscarPorId(Integer id) {
-       return this.pagoRepository.read(id);
+    public Optional<Pago> buscarPorId(Integer id) {
+        return this.pagoRepository.read(id);
+    }
+
+    public Optional<Pago> buscarPorMetodoPago(String metodoPago) {
+        return this.pagoRepository.readByMetodoPago(metodoPago);
     }
 
     public void actualizar(Pago pago) {
