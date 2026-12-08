@@ -13,10 +13,13 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+import jakarta.transaction.Transactional;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
+import uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.interceptor.MedirTiempo;
 
 @ApplicationScoped
+@Transactional 
 public class PedidoRepositoryImpl implements PedidoRepository {
 
     // Entityt manager es la interfaz q me permite interactuar desde mi repository
@@ -55,6 +58,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return query2.getResultList();
     }
 
+    @MedirTiempo 
     @Override
     public Optional<Pedido> readByNumber(String numero) {
         TypedQuery<Pedido> query = this.entityManager.createQuery(
@@ -70,6 +74,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return Optional.ofNullable(pedido);
     }
 
+    @MedirTiempo 
     @Override
     public List<Pedido> readAllNative() {
         Query myQuery = this.entityManager.createNativeQuery(
@@ -102,6 +107,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     }
 
+    @MedirTiempo 
     @Override
     public Optional<Pedido> readByProductNamed(String producto) {
         TypedQuery<Pedido> myQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
@@ -178,6 +184,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     }
 
+    @MedirTiempo 
     @Override
     public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo) {
         // TODO Auto-generated method stub

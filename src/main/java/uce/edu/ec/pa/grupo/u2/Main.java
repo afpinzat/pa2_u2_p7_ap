@@ -78,8 +78,14 @@ public class Main implements QuarkusApplication {
             System.out.println(p);
          }
 
+         Optional<Pedido> ped1 = this.pedidoService.buscarPorProductoNamed("Xbox");
+         System.out.println("Buscar producto named"+ped1);
 
-         System.out.println("Lista Productos Filtros");
+         Optional<Pedido> ped2 = this.pedidoService.buscarPorNumero("PED-002");
+         System.out.println("Buscar por numero"+ped2);
+
+
+       /*  System.out.println("Lista Productos Filtros");
          List<Pedido> pedidosFiltro1 = this.pedidoService.buscarTodoFiltros("PED-002", "Xbox", null);
 
          for(Pedido p : pedidosFiltro1){
@@ -99,7 +105,7 @@ public class Main implements QuarkusApplication {
 
          for(Pedido p : pedidosFiltro3){
             System.out.println(p);
-         }
+         }*/
 
         
 
